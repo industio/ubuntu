@@ -45,6 +45,7 @@ function config_image_hook__ido-evb6208() {
         chroot "${rootfs}" systemctl enable bt-set
 	chroot "${rootfs}" systemctl enable resize-all
 	chroot "${rootfs}" systemctl enable usbdevice
+	chroot "${rootfs}" systemctl enable wpa_supplicant@wlan0.service
 
 	chroot "${rootfs}" apt-get -y install perl
 
@@ -76,7 +77,8 @@ function config_image_hook__ido-evb6208() {
 	HASH=$(openssl passwd -6 '123456')
 	chroot "${rootfs}" usermod -p "${HASH}" industio
 
-	chroot "${rootfs}" usermod -aG sudo,adm,audio,video,plugdev,dialout,input,cdrom,dip,users,render industio
+	chroot "${rootfs}" groupadd --system netdev
+	chroot "${rootfs}" usermod -aG sudo,adm,audio,video,plugdev,dialout,input,cdrom,dip,users,render,netdev industio
 	chroot "${rootfs}" usermod -p "${HASH}" root
 	chroot "${rootfs}" /bin/sh -c '[ -d /home/oem ] && deluser --remove-home oem'
 	
@@ -215,6 +217,10 @@ EOF
 	chroot "${rootfs}" apt-get -y install gcc
 	chroot "${rootfs}" ln -sf /usr/bin/python3 /usr/bin/python
 	chroot "${rootfs}" apt-get -y install /packages/linux-headers/linux-headers-5.10-arm64_arm64.deb
+
+	echo "ctrl_interface=DIR=/run/wpa_supplicant GROUP=netdev
+update_config=1
+" > ${rootfs}/etc/wpa_supplicant/wpa_supplicant-wlan0.conf
 
     fi
 
