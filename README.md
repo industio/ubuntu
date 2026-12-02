@@ -19,4 +19,4 @@ Ubuntu Rockchip is a community project porting Ubuntu to Rockchip hardware with 
 
 ## Build
 
-sudo ./build.sh -b ido-evb6208 -s jammy -f desktop -ro
+sudo ./build.sh -b ido-purple-pi-oh2 -s jammy -f desktop -ro
