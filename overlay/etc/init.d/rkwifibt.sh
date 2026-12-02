@@ -2,14 +2,12 @@
 
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
-
-sleep 1
-if ! lsmod | grep -q "aic8800_bsp"; then
-                insmod /system/lib/modules/aic8800_bsp.ko aic_fw_path="/vendor/etc/firmware/"
+if ! lsmod | grep -q "dhd_static_buf"; then
+        [ -f /system/lib/modules/dhd_static_buf.ko ] && insmod /system/lib/modules/dhd_static_buf.ko
 fi
 
-if ! lsmod | grep -q "aic8800_fdrv"; then
-                insmod /system/lib/modules/aic8800_fdrv.ko
+if ! lsmod | grep -q "bcmdhd"; then
+        [ -f /system/lib/modules/bcmdhd.ko ] && insmod /system/lib/modules/bcmdhd.ko
 fi
 
 exit 0

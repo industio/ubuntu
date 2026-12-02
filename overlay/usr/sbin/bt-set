@@ -5,7 +5,11 @@ echo 0 > /sys/class/rfkill/rfkill0/state
 sleep 0.2
 echo 1 > /sys/class/rfkill/rfkill0/state
 
-rtk_hciattach -s 1500000 /dev/ttyS1 any 1500000 &
+brcm_patchram_plus --enable_hci --no2bytes \
+	--use_baudrate_for_download --tosleep 200000 \
+	--baudrate 1500000 \
+	--patchram /vendor/etc/firmware/ /dev/ttyS2 &
+
 sleep 0.2
 hciconfig hci0 up
 
