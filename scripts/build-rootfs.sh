@@ -126,7 +126,7 @@ if [ "${PROJECT}" == "ubuntu" ]; then
     # Specific packages to install for ubuntu desktop
     (
         echo "ubuntu-desktop-rockchip"
-        echo "oem-config-gtk"
+        #echo "oem-config-gtk"
         echo "ubiquity-frontend-gtk"
         echo "ubiquity-slideshow-ubuntu"
         echo "localechooser-data"
