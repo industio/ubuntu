@@ -135,7 +135,7 @@ writable = yes
 
 	# insmod modules
 	rootfs_realpath=$(realpath ${rootfs})
-	chmod a+wx ${rootfs_realpath}/usr/lib/modules
+	chmod a+wx ${rootfs_realpath}/lib/modules
 	../../build.sh modules:${rootfs_realpath}
 
 	chroot "${rootfs}" apt-get -y install wpasupplicant
@@ -152,6 +152,8 @@ update_config=1
 	chroot "${rootfs}" rm -f /usr/sbin/start-stop-daemon
 	chroot "${rootfs}" mv /usr/sbin/start-stop-daemon.distrib /usr/sbin/start-stop-daemon
 	chroot "${rootfs}" dpkg-divert --remove /usr/sbin/start-stop-daemon
+
+	chroot "${rootfs}" chmod 0600 /etc/netplan/01-netcfg.yaml
 
     fi
 
