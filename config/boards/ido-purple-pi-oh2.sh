@@ -10,7 +10,7 @@ export UBOOT_RULES_TARGET_EXTRA=""
 export COMPATIBLE_SUITES=("jammy")
 export COMPATIBLE_FLAVORS=("server" "desktop")
 
-function config_image_hook__ido-evb6208() {
+function config_image_hook__ido-purple-pi-oh2() {
     local rootfs="$1"
     local overlay="$2"
     local suite="$3"
@@ -34,7 +34,7 @@ function config_image_hook__ido-evb6208() {
         chroot "${rootfs}" apt-get -y install /packages/libmali/libmali-bifrost-g52-g24p0-x11-wayland-gbm-dbgsym_1.9-1_arm64.deb
 
         # Install the rockchip camera engine
-        chroot "${rootfs}" apt-get -y install /packages/rkaiq/camera_engine_rkaiq_rk3562_arm64.deb
+        chroot "${rootfs}" apt-get -y install /packages/rkaiq/camera_engine_rkaiq_rk3576_arm64.deb
 
         chroot "${rootfs}" apt-get -y install libevent-dev libre2-dev libminizip-dev
         chroot "${rootfs}" tar -xvf /usr/local/qt5/lib/libQt5WebEngineCore.so.5.15.8.tar.gz -C /usr/local/qt5/lib/
@@ -77,7 +77,10 @@ function config_image_hook__ido-evb6208() {
 	HASH=$(openssl passwd -6 '123456')
 	chroot "${rootfs}" usermod -p "${HASH}" industio
 
-	chroot "${rootfs}" groupadd --system netdev
+	#chroot "${rootfs}" groupadd --system netdev
+	if ! chroot "${rootfs}" getent group netdev >/dev/null 2>&1; then
+		chroot "${rootfs}" groupadd --system netdev
+	fi
 	chroot "${rootfs}" usermod -aG sudo,adm,audio,video,plugdev,dialout,input,cdrom,dip,users,render,netdev industio
 	chroot "${rootfs}" usermod -p "${HASH}" root
 	chroot "${rootfs}" /bin/sh -c '[ -d /home/oem ] && deluser --remove-home oem'
