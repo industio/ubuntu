@@ -126,6 +126,7 @@ writable = yes
 " >> "${rootfs}/etc/samba/smb.conf"
 	
 	chroot "${rootfs}" bash -c 'echo -e "123456\n123456" | smbpasswd -a industio'
+	chroot "${rootfs}" bash -c 'echo -e "123456\n123456" | smbpasswd -a root'
 
 	sed -i 's/WaylandEnable=true/WaylandEnable=false/g' ${rootfs}/etc/gdm3/custom.conf
 
@@ -227,6 +228,14 @@ EOF
 update_config=1
 " > ${rootfs}/etc/wpa_supplicant/wpa_supplicant-wlan0.conf
 
+	chroot "${rootfs}" rm -f /usr/sbin/start-stop-daemon
+	chroot "${rootfs}" cp -a /usr/sbin/start-stop-daemon.distrib.usr-is-merged /usr/sbin/start-stop-daemon
+	chroot "${rootfs}" rm -f /sbin/start-stop-daemon
+	chroot "${rootfs}" cp -a /sbin/start-stop-daemon.distrib.usr-is-merged /sbin/start-stop-daemon
+	chroot "${rootfs}" dpkg-divert --remove /usr/sbin/start-stop-daemon
+	chroot "${rootfs}" dpkg-divert --remove /sbin/start-stop-daemon
+
+	chroot "${rootfs}" sed -i  's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
     fi
 
     return 0
