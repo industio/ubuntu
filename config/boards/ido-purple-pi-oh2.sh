@@ -237,6 +237,9 @@ update_config=1
 	chroot "${rootfs}" dpkg-divert --remove /sbin/start-stop-daemon
 
 	chroot "${rootfs}" sed -i  's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+
+	# fix camera view
+	chroot "${rootfs}" apt-get -y install gstreamer1.0-plugins-bad
     fi
 
     return 0
