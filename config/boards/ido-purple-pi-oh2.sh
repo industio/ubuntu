@@ -220,7 +220,8 @@ EOF
 	chroot "${rootfs}" apt-get -y install make
 	chroot "${rootfs}" apt-get -y install gcc
 	chroot "${rootfs}" ln -sf /usr/bin/python3 /usr/bin/python
-	chroot "${rootfs}" apt-get -y install /packages/linux-headers/linux-headers-5.10-arm64_arm64.deb
+	chroot "${rootfs}" apt-get -y install /packages/linux-headers/linux-headers-6.1-arm64_arm64.deb
+
 
 	chroot "${rootfs}" ssh-keygen -A
 
